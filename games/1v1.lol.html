@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS Game Loader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111216;color:#fff;font:14px system-ui;
+display:grid;place-items:center;min-height:100vh}
+.panel{width:min(380px,85vw);text-align:center}
+h1{letter-spacing:6px;color:#a58af9}
+.track{height:8px;background:#292b34;border-radius:8px;overflow:hidden}
+#bar{height:100%;width:0;background:#a58af9;transition:width .2s}
+#status{color:#aaa;margin:16px}
+button{background:#a58af9;border:0;padding:10px 20px;
+border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>NEXUS</h1>
+<div class="track"><div id="bar"></div></div>
+<p id="status">Preparing game...</p>
+<button id="retry" hidden onclick="location.reload()">Retry</button>
+</div>
+<script>
+(async()=>{
+ const parts=["1v1.lol.part0.bin", "1v1.lol.part1.bin", "1v1.lol.part2.bin"];
+ const status=document.getElementById('status');
+ const bar=document.getElementById('bar');
+ try{
+  const chunks=[];
+  for(let i=0;i<parts.length;i++){
+   status.textContent=`Downloading ${i+1} of ${parts.length}...`;
+   const r=await fetch(encodeURIComponent(parts[i]));
+   if(!r.ok)throw Error(`Download failed (${r.status})`);
+   chunks.push(await r.arrayBuffer());
+   bar.style.width=((i+1)/parts.length*90)+'%';
+  }
+  status.textContent='Starting game...';
+  const stream=new Blob(chunks).stream()
+   .pipeThrough(new DecompressionStream('gzip'));
+  const html=await new Response(stream).text();
+  bar.style.width='100%';
+  document.open();
+  document.write(html);
+  document.close();
+ }catch(e){
+  status.textContent='Unable to load game: '+e.message;
+  document.getElementById('retry').hidden=false;
+ }
+})();
+</script>
+</body>
+</html>
