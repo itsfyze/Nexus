@@ -15,61 +15,71 @@ body.ads-enabled .content{padding-left:174px;padding-right:174px}
 body.ads-enabled .ad-side{display:none}
 }
 </style>
+
+
+
 <style id="nexus-glass-theme">
+
 :root {
-    color-scheme: dark;
-    --bg: #101114;
-    --panel: rgba(29,30,36,.64);
+    --bg: #090a0c;
+    --panel: rgba(255,255,255,.035);
     --line: rgba(255,255,255,.075);
-    --muted: #9496a3;
-    --accent: #8184df;
-    --text: #eeeff3;
+    --muted: #92949f;
+    --accent: #7779ce;
+    color-scheme: dark;
 }
 
 html {
-    background: #101114;
-    scrollbar-color: #34353e transparent;
+    background: #090a0c;
     scrollbar-width: thin;
+    scrollbar-color: #303139 transparent;
 }
 
 body {
-    color: var(--text);
-    background:
-        radial-gradient(ellipse at 65% -15%,
-            rgba(91,94,168,.12), transparent 50%),
-        radial-gradient(ellipse at 100% 80%,
-            rgba(65,70,110,.07), transparent 45%),
-        #101114;
-    background-attachment: fixed;
-    font-family: Inter,-apple-system,BlinkMacSystemFont,
-        "Segoe UI",sans-serif;
-    font-size: 13px;
+    background: #090a0c;
+    color: #ededef;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    font-size: 14px;
     -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 20% 0%,
+            #24263c 0%, transparent 42%),
+        radial-gradient(ellipse at 100% 45%,
+            #171e2d 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 100%,
+            #181923 0%, transparent 45%);
+}
+
 ::selection {
-    background: rgba(129,132,223,.32);
+    background: #7779ce55;
     color: white;
 }
 
-button,input,select {
+button, input, select {
     font-family: inherit;
 }
 
-button,select {
+button, select {
     background: rgba(255,255,255,.045);
     border: 1px solid rgba(255,255,255,.085);
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: 500;
-    transition:
-        background .16s ease,
-        border-color .16s ease,
-        box-shadow .16s ease,
-        transform .16s ease;
+    transition: background .18s,
+                border-color .18s,
+                transform .18s;
 }
 
 button:hover {
-    background: rgba(255,255,255,.085);
+    background: rgba(255,255,255,.09);
     border-color: rgba(255,255,255,.16);
 }
 
@@ -77,414 +87,446 @@ button:active {
     transform: scale(.98);
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-select option {
-    background: #202127;
-    color: #e5e6eb;
-}
-
 svg.icon {
     width: 17px;
     height: 17px;
-    stroke-width: 1.65;
+    stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-/* Translucent sidebar. Original dimensions preserved. */
+/* Floating glass navigation */
+
 aside {
-    background: rgba(22,23,28,.76);
-    border-right: 1px solid rgba(255,255,255,.07);
-    backdrop-filter: blur(24px) saturate(125%);
-    -webkit-backdrop-filter: blur(24px) saturate(125%);
-    scrollbar-width: thin;
+    inset: 12px auto 12px 12px;
+    width: 212px;
+    padding: 18px 11px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 15px;
+    background: rgba(24,25,32,.52);
+    backdrop-filter: blur(35px) saturate(135%);
+    -webkit-backdrop-filter: blur(35px) saturate(135%);
+    box-shadow: 0 12px 45px #0003,
+                inset 0 1px #ffffff08;
+    scrollbar-width: none;
+}
+
+aside::-webkit-scrollbar {
+    display: none;
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: 650;
-    letter-spacing: 1.4px;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.6px;
+    gap: 10px;
+    padding: 4px 9px 25px;
 }
 
 .logo svg {
-    width: 31px;
-    height: 31px;
+    width: 29px;
+    height: 29px;
     padding: 5px;
-    color: #e9eaff;
-    background: rgba(129,132,223,.19);
-    border: 1px solid rgba(129,132,223,.25);
+    color: #e3e4ff;
+    background: #7779ce30;
+    border: 1px solid #7779ce40;
     border-radius: 8px;
 }
 
 nav button {
+    padding: 9px 10px;
+    margin: 2px 0;
     font-size: 13px;
     font-weight: 450;
-    color: #9b9da9;
-    border: 1px solid transparent;
-    border-radius: 6px;
+    color: #a3a4af;
     background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
 }
 
 nav button:hover {
-    color: #e5e6ec;
-    background: rgba(255,255,255,.045);
+    background: #ffffff07;
     border-color: transparent;
+    color: #ededf2;
 }
 
 nav button.active {
-    color: #e9e9f5;
-    background: rgba(129,132,223,.115);
-    border: 1px solid rgba(129,132,223,.13);
+    background: #ffffff0c;
+    border: 1px solid #ffffff0c;
+    color: #f0f0f5;
 }
 
 nav button.active svg {
-    color: var(--accent);
+    color: #a6a8ec;
 }
 
 .navlabel {
+    color: #777987;
     font-size: 10px;
-    letter-spacing: .8px;
     font-weight: 550;
-    color: #6e707e;
+    letter-spacing: .6px;
+    margin: 23px 11px 8px;
 }
 
-/* Frosted header. */
+/* Floating header */
+
+main {
+    margin-left: 236px;
+}
+
 header {
-    background: rgba(16,17,20,.74);
-    border-bottom: 1px solid rgba(255,255,255,.075);
-    backdrop-filter: blur(24px) saturate(130%);
-    -webkit-backdrop-filter: blur(24px) saturate(130%);
+    top: 12px;
+    margin: 12px 18px 0 0;
+    padding: 11px 15px;
+    border: 1px solid #ffffff0d;
+    border-radius: 12px;
+    background: rgba(22,23,29,.58);
+    backdrop-filter: blur(30px) saturate(130%);
+    -webkit-backdrop-filter: blur(30px) saturate(130%);
+    box-shadow: 0 5px 20px #0002;
 }
 
 header button {
     background: transparent;
     border-color: transparent;
-    color: #a7a9b5;
+    color: #a6a7b2;
 }
 
 header button:hover {
-    color: #f0f0f5;
-    background: rgba(255,255,255,.055);
+    background: #ffffff0a;
+    color: white;
 }
 
 .search {
-    background: rgba(255,255,255,.035);
-    border: 1px solid rgba(255,255,255,.085);
+    background: #ffffff05;
+    border: 1px solid #ffffff0c;
     border-radius: 8px;
-    color: #9294a1;
-    transition: border-color .15s,background .15s;
+    padding: 9px 12px;
+    color: #8c8e9a;
 }
 
 .search:focus-within {
-    background: rgba(255,255,255,.055);
-    border-color: rgba(129,132,223,.65);
+    border-color: #7779ce88;
+    background: #ffffff08;
+}
+
+.search input {
+    outline: none !important;
 }
 
 .search input::placeholder {
-    color: #777987;
-}
-
-.search input:focus-visible {
-    outline: none;
+    color: #777986;
 }
 
 .avatar {
-    background: rgba(129,132,223,.15);
-    color: #c7c9f3;
-    border: 1px solid rgba(129,132,223,.19);
-    font-weight: 550;
+    background: #7779ce26;
+    color: #c5c6ee;
+    border: 1px solid #7779ce30;
+    font-weight: 500;
 }
 
-/* Refined typography. */
+/* Typography */
+
 h1 {
-    font-weight: 620;
-    letter-spacing: -1px;
+    font-weight: 600;
+    letter-spacing: -1.1px;
 }
 
 h2 {
-    font-weight: 600;
     font-size: 19px;
-    letter-spacing: -.45px;
+    font-weight: 550;
+    letter-spacing: -.5px;
 }
 
 h3 {
     font-weight: 550;
-    letter-spacing: -.15px;
+    letter-spacing: -.2px;
 }
 
 .eyebrow {
-    color: #a0a3df;
     font-size: 10px;
-    font-weight: 550;
-    letter-spacing: 1.15px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    color: #9a9cb8;
 }
 
-p {
-    color: var(--muted);
+.content {
+    padding: 28px 28px 28px 18px;
 }
 
-/* Preserve the large featured banner. */
+/* Keep original featured banner */
+
 .hero {
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.11);
-    background: #1a1b22;
-    box-shadow:
-        0 12px 40px rgba(0,0,0,.14),
-        inset 0 1px rgba(255,255,255,.035);
+    border-radius: 16px;
+    border: 1px solid #ffffff14;
+    box-shadow: 0 15px 50px #0003;
+    background: #16171d;
 }
 
 .hero img {
-    filter: saturate(.65) brightness(.82);
+    filter: saturate(.72) brightness(.83);
 }
 
 .hero:after {
     background:
         linear-gradient(90deg,
-            #101116 0%,
-            rgba(16,17,22,.88) 27%,
-            rgba(16,17,22,.12) 100%),
+            #101116ee 0%,
+            #101116bb 32%,
+            #10111608 100%),
         linear-gradient(0deg,
-            rgba(16,17,22,.55), transparent 60%);
+            #10111677, transparent 70%);
 }
 
 .hero h1 {
-    font-weight: 680;
-    letter-spacing: -2.2px;
+    font-weight: 650;
+    letter-spacing: -2px;
 }
 
 .hero p {
-    color: #b9bbc7;
-}
-
-.tag {
-    background: rgba(255,255,255,.035);
-    border: 1px solid rgba(255,255,255,.10);
-    border-radius: 5px;
-    color: #b9bbc9;
-    font-weight: 450;
-    backdrop-filter: blur(8px);
+    color: #c1c2cd;
 }
 
 .primary {
-    background: var(--accent);
-    border: 1px solid rgba(255,255,255,.13);
-    color: #fff;
+    background: #7779ce;
+    border: 1px solid #ffffff18;
+    color: white;
     font-weight: 550;
-    box-shadow: 0 2px 5px rgba(0,0,0,.16);
+    box-shadow: 0 2px 8px #0002;
 }
 
 .primary:hover {
-    background: var(--accent);
-    filter: brightness(1.10);
+    background: #898bdb;
+    filter: none;
 }
 
-/* Original thumbnail-based game grid. */
+.tag {
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    color: #bcbecb;
+    border-radius: 6px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Glass game cards, original grid retained */
+
 .grid {
     gap: 15px;
 }
 
 .game {
-    background: rgba(28,29,35,.62);
-    border: 1px solid rgba(255,255,255,.075);
-    border-radius: 9px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 2px 8px rgba(0,0,0,.07);
-    transition:
-        transform .18s ease,
-        background .18s ease,
-        border-color .18s ease,
-        box-shadow .18s ease;
+    background: rgba(255,255,255,.028);
+    border: 1px solid #ffffff0d;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0002;
+    transition: transform .2s,
+                background .2s,
+                border-color .2s;
 }
 
 .game:hover {
-    transform: translateY(-2px);
-    background: rgba(35,36,44,.78);
-    border-color: rgba(255,255,255,.17);
-    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    transform: translateY(-3px);
+    background: #ffffff08;
+    border-color: #ffffff25;
 }
 
 .cover {
     border: 0;
     border-radius: 0;
-    background: #22232a;
+    background: #1a1b22;
 }
 
 .cover img {
-    filter: saturate(.78);
-    transition: filter .2s ease,transform .3s ease;
+    filter: saturate(.8);
+    transition: transform .3s, filter .3s;
 }
 
 .game:hover .cover img {
+    transform: scale(1.035);
     filter: saturate(1);
-    transform: scale(1.025);
 }
 
 .gameinfo {
-    padding: 13px;
-    border-top: 1px solid rgba(255,255,255,.055);
+    background: #ffffff02;
+    padding: 14px;
+    border-top: 1px solid #ffffff08;
 }
 
 .gameinfo h3 {
     font-size: 13px;
     font-weight: 550;
-    letter-spacing: -.1px;
-    line-height: 1.4;
+    letter-spacing: -.15px;
 }
 
 .gameinfo p {
-    color: #858794;
     font-size: 11px;
+    color: #838592;
 }
 
 .status {
-    background: rgba(16,17,22,.68);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 5px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: #11121888;
+    border: 1px solid #ffffff12;
+    border-radius: 6px;
     font-size: 9px;
-    font-weight: 550;
-    letter-spacing: .5px;
+    font-weight: 500;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 }
 
 .live {
-    color: #a0c5ae;
+    color: #b3d0bd;
 }
 
 .fav {
     background: transparent;
     border-color: transparent;
-    color: #797b89;
+    color: #838592;
 }
 
 .fav:hover {
-    background: rgba(255,255,255,.06);
+    background: #ffffff08;
     border-color: transparent;
-    color: #dcddeb;
+    color: white;
 }
 
 .fav.on {
-    color: var(--accent);
+    color: #a6a8ec;
 }
 
 .fav.on svg {
-    fill: color-mix(in srgb,var(--accent) 25%,transparent);
+    fill: #7779ce44;
 }
 
 .sectionhead button {
-    color: #9698a6;
+    color: #9395a4;
     font-size: 12px;
     font-weight: 500;
-    border-radius: 5px;
 }
 
 .sectionhead button:hover {
-    color: #e6e7f0;
-    background: rgba(255,255,255,.045);
+    color: white;
+    background: #ffffff07;
+}
+
+/* Other pages */
+
+.empty {
+    background: #ffffff02;
+    border: 1px dashed #ffffff12;
+    border-radius: 10px;
 }
 
 .filters select {
-    background: rgba(255,255,255,.035);
-    border-color: rgba(255,255,255,.085);
+    background: #ffffff05;
+    border-color: #ffffff12;
 }
 
-input[type="checkbox"] {
-    accent-color: var(--accent);
+select option {
+    background: #1b1c22;
 }
 
-.empty {
-    background: rgba(255,255,255,.015);
-    border: 1px dashed rgba(255,255,255,.09);
-    border-radius: 9px;
-}
-
-/* Player, settings and dialogs share the same theme. */
-.player {
-    border-radius: 10px;
-    border-color: rgba(255,255,255,.085);
-    box-shadow: 0 8px 30px rgba(0,0,0,.15);
-}
-
-.toolbar {
-    background: rgba(26,27,33,.92);
-    border-bottom: 1px solid rgba(255,255,255,.065);
-}
-
-.notice {
-    background: rgba(26,27,33,.92);
-    color: #8f919e;
+input[type=checkbox] {
+    accent-color: #7779ce;
 }
 
 .setting {
-    border-color: rgba(255,255,255,.075);
+    border-color: #ffffff0c;
+}
+
+.player {
+    border: 1px solid #ffffff12;
+    border-radius: 13px;
+    box-shadow: 0 15px 45px #0003;
+}
+
+.toolbar, .notice {
+    background: #181920;
+    border-color: #ffffff0b;
 }
 
 dialog {
-    background: rgba(28,29,36,.92);
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 12px;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 24px 80px rgba(0,0,0,.45);
+    background: rgba(25,26,34,.82);
+    border: 1px solid #ffffff18;
+    border-radius: 16px;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    box-shadow: 0 25px 80px #0006;
 }
 
 dialog::backdrop {
-    background: rgba(0,0,0,.48);
-    backdrop-filter: blur(6px);
+    background: #0007;
+    backdrop-filter: blur(8px);
 }
 
 dialog input {
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.10);
-    border-radius: 6px;
+    background: #ffffff05;
+    border: 1px solid #ffffff15;
+    border-radius: 8px;
 }
 
 footer {
-    border-color: rgba(255,255,255,.065);
-    color: #737583;
+    color: #747682;
+    border-color: #ffffff0b;
 }
 
-.ad-slot {
-    background: rgba(255,255,255,.025);
-    border-color: rgba(255,255,255,.07);
+.collapsed aside {
+    width: 58px;
+    padding: 14px 7px;
+}
+
+.collapsed main {
+    margin-left: 82px;
 }
 
 @media(max-width:760px) {
-    aside {
-        background: rgba(22,23,28,.96);
+    aside, .collapsed aside {
+        inset: 8px auto 8px 8px;
+        width: 224px;
+        transform: translateX(calc(-100% - 16px));
+        background: rgba(20,21,28,.94);
+    }
+
+    .mobile-open aside {
+        transform: translateX(0);
+    }
+
+    main, .collapsed main {
+        margin-left: 0;
+    }
+
+    header {
+        top: 8px;
+        margin: 8px;
+        padding: 9px;
+        border-radius: 10px;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .hero {
+        border-radius: 12px;
     }
 
     .hero h1 {
-        letter-spacing: -1.3px;
-    }
-
-    .game {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
+        letter-spacing: -1px;
     }
 }
 
 .no-motion * {
-    animation: none !important;
     transition: none !important;
+    animation: none !important;
 }
-</style>
 
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+</style>
 </head><body><aside id="sidebar"><div class="logo" id="logo"></div><nav id="nav"></nav></aside><main><header><button id="toggle" aria-label="Toggle sidebar" aria-controls="sidebar"></button><label class="search" id="searchbox"><input id="search" type="search" placeholder="Search games…" aria-label="Search games"></label><div class="spacer"></div><button id="random" title="Random available game" aria-label="Random available game"></button><button id="settingsBtn" aria-label="Settings"></button><button class="profile" id="profile"><span class="avatar">P</span><span id="playerName">Player</span></button></header><div class="ad-slot ad-top" id="ad-top">Advertisement</div><div class="ad-slot ad-side ad-left" id="ad-left">Advertisement</div><div class="ad-slot ad-side ad-right" id="ad-right">Advertisement</div><div class="content" id="content"></div></main><dialog id="modal"></dialog><script>
 'use strict';
 const AD_CONFIG={enabled:false,client:'ca-pub-6729999364536243'};
