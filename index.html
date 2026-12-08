@@ -784,87 +784,21 @@ header button svg {
 
 </style>
 
+
+
 <style id="nexus-scrollbar">
-
-/* NEXUS custom scrollbar */
-
-html {
-    scrollbar-width: thin;
-    scrollbar-color: #353640 transparent;
-}
-
 aside {
     overflow-y: auto;
     overflow-x: hidden;
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-    overscroll-behavior: contain;
-}
-
-aside:hover,
-aside:focus-within {
-    scrollbar-color: #3b3c46 transparent;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none;
 }
 
 aside::-webkit-scrollbar {
-    display: block !important;
-    width: 4px !important;
-    height: 4px !important;
-    background: transparent !important;
-}
-
-aside::-webkit-scrollbar-track {
-    background: transparent !important;
-    border: none !important;
-}
-
-aside::-webkit-scrollbar-thumb {
-    background: transparent !important;
-    border-radius: 20px !important;
-    border: none !important;
-}
-
-aside:hover::-webkit-scrollbar-thumb,
-aside:focus-within::-webkit-scrollbar-thumb {
-    background: #3b3c46 !important;
-}
-
-aside::-webkit-scrollbar-thumb:hover {
-    background: #555663 !important;
-}
-
-aside::-webkit-scrollbar-thumb:active {
-    background: #8184df !important;
-}
-
-aside::-webkit-scrollbar-button {
     display: none !important;
+    width: 0 !important;
+    height: 0 !important;
 }
-
-aside::-webkit-scrollbar-corner {
-    background: transparent !important;
-}
-
-/* Main page scrollbar */
-
-html::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-html::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-html::-webkit-scrollbar-thumb {
-    background: #353640;
-    border-radius: 20px;
-}
-
-html::-webkit-scrollbar-thumb:hover {
-    background: #50515d;
-}
-
 </style>
 </head><body><aside id="sidebar"><div class="logo" id="logo"></div><nav id="nav"></nav></aside><main><header><button id="toggle" aria-label="Toggle sidebar" aria-controls="sidebar"></button><label class="search" id="searchbox"><input id="search" type="search" placeholder="Search games…" aria-label="Search games"></label><div class="spacer"></div><button id="random" title="Random available game" aria-label="Random available game"></button><button id="settingsBtn" aria-label="Settings"></button><button class="profile" id="profile"><span class="avatar">P</span><span id="playerName">Player</span></button></header><div class="ad-slot ad-top" id="ad-top">Advertisement</div><div class="ad-slot ad-side ad-left" id="ad-left">Advertisement</div><div class="ad-slot ad-side ad-right" id="ad-right">Advertisement</div><div class="content" id="content"></div></main><dialog id="modal"></dialog><script>
 'use strict';
