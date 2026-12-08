@@ -527,6 +527,262 @@ footer {
 }
 
 </style>
+
+<style id="nexus-navigation-final">
+
+/* Unified navigation surfaces */
+
+aside {
+    inset: 0 auto 0 0;
+    width: 218px;
+    padding: 14px 10px;
+    background: rgba(20,21,25,.78);
+    border: 0;
+    border-right: 1px solid #ffffff0c;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff15 transparent;
+}
+
+aside::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+}
+
+aside::-webkit-scrollbar-thumb {
+    background: #ffffff15;
+    border-radius: 4px;
+}
+
+.logo {
+    height: 43px;
+    padding: 0 9px;
+    margin-bottom: 18px;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.45px;
+}
+
+.logo svg {
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+    padding: 5px;
+    background: #7779ce24;
+    border: 1px solid #7779ce30;
+}
+
+nav button {
+    height: 34px;
+    padding: 0 9px;
+    margin: 2px 0;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 450;
+    border-radius: 5px;
+    color: #9698a4;
+    border: 1px solid transparent;
+}
+
+nav button svg {
+    width: 15px;
+    height: 15px;
+    opacity: .85;
+}
+
+nav button:hover {
+    background: #ffffff06;
+    color: #e4e5eb;
+}
+
+nav button.active {
+    background: #ffffff0b;
+    border-color: #ffffff08;
+    color: #eeeef4;
+}
+
+nav button.active svg {
+    color: #a4a6ed;
+    opacity: 1;
+}
+
+.navlabel {
+    margin: 21px 9px 7px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .45px;
+    color: #777986;
+}
+
+/* Slim, aligned top bar */
+
+main {
+    margin-left: 218px;
+}
+
+header {
+    top: 0;
+    height: 54px;
+    margin: 0;
+    padding: 0 22px;
+    gap: 12px;
+    border: 0;
+    border-bottom: 1px solid #ffffff0c;
+    border-radius: 0;
+    background: rgba(15,16,20,.72);
+    backdrop-filter: blur(24px) saturate(120%);
+    -webkit-backdrop-filter: blur(24px) saturate(120%);
+    box-shadow: none;
+}
+
+header button {
+    height: 32px;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #989aa7;
+}
+
+header button:hover {
+    background: #ffffff08;
+    color: #eeeef4;
+}
+
+header button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.search {
+    height: 32px;
+    padding: 0 10px;
+    gap: 8px;
+    flex: 1;
+    max-width: 420px;
+    border: 1px solid #ffffff0d;
+    border-radius: 6px;
+    background: #ffffff04;
+    box-shadow: none;
+}
+
+.search svg {
+    width: 15px;
+    height: 15px;
+}
+
+.search input {
+    font-size: 12px;
+    line-height: normal;
+}
+
+.search:focus-within {
+    background: #ffffff07;
+    border-color: #7779ce70;
+}
+
+.profile {
+    gap: 8px;
+    font-size: 12px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 550;
+    border-radius: 50%;
+    background: #7779ce20;
+    color: #c8c9ed;
+    border: 1px solid #7779ce25;
+}
+
+/* Correct collapsed navigation */
+
+.collapsed aside {
+    inset: 0 auto 0 0;
+    width: 58px;
+    padding: 14px 7px;
+}
+
+.collapsed .logo {
+    justify-content: center;
+    padding: 0;
+}
+
+.collapsed nav button {
+    justify-content: center;
+    padding: 0;
+}
+
+.collapsed main {
+    margin-left: 58px;
+}
+
+/* Mobile navigation */
+
+@media(max-width:760px) {
+    aside, .collapsed aside {
+        inset: 0 auto 0 0;
+        width: 218px;
+        transform: translateX(-100%);
+        background: rgba(20,21,25,.97);
+    }
+
+    .mobile-open aside {
+        transform: translateX(0);
+        box-shadow: 0 0 0 100vmax #0008;
+    }
+
+    main, .collapsed main {
+        margin-left: 0;
+    }
+
+    header {
+        top: 0;
+        height: 50px;
+        margin: 0;
+        padding: 0 10px;
+        gap: 6px;
+    }
+
+    .search {
+        min-width: 0;
+        max-width: none;
+    }
+
+    header .spacer {
+        display: none;
+    }
+
+    header button {
+        min-width: 28px;
+        padding: 4px;
+    }
+
+    .collapsed nav button {
+        justify-content: flex-start;
+        padding: 0 9px;
+    }
+
+    .collapsed .logo {
+        justify-content: flex-start;
+        padding: 0 9px;
+    }
+}
+
+</style>
 </head><body><aside id="sidebar"><div class="logo" id="logo"></div><nav id="nav"></nav></aside><main><header><button id="toggle" aria-label="Toggle sidebar" aria-controls="sidebar"></button><label class="search" id="searchbox"><input id="search" type="search" placeholder="Search games…" aria-label="Search games"></label><div class="spacer"></div><button id="random" title="Random available game" aria-label="Random available game"></button><button id="settingsBtn" aria-label="Settings"></button><button class="profile" id="profile"><span class="avatar">P</span><span id="playerName">Player</span></button></header><div class="ad-slot ad-top" id="ad-top">Advertisement</div><div class="ad-slot ad-side ad-left" id="ad-left">Advertisement</div><div class="ad-slot ad-side ad-right" id="ad-right">Advertisement</div><div class="content" id="content"></div></main><dialog id="modal"></dialog><script>
 'use strict';
 const AD_CONFIG={enabled:false,client:'ca-pub-6729999364536243'};
